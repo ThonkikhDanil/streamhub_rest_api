@@ -14,7 +14,8 @@ class TagController extends Controller
      */
     public function index()
     {
-        return response()->json(['message' => 'tags list']);
+        $tags = Tag::all();
+        return response()->json($tags);
     }
 
     /**
@@ -22,7 +23,9 @@ class TagController extends Controller
      */
     public function store(StoreTagRequest $request)
     {
-        //
+        $data = $request->validated();
+        $tag = Tag::create($data);
+        return $tag;
     }
 
     /**
@@ -30,7 +33,7 @@ class TagController extends Controller
      */
     public function show(Tag $tag)
     {
-        //
+        return $tag;
     }
 
     /**
@@ -38,7 +41,9 @@ class TagController extends Controller
      */
     public function update(UpdateTagRequest $request, Tag $tag)
     {
-        //
+        $data = $request->validated();
+        $tag->update($data);
+        return $tag;
     }
 
     /**
@@ -46,6 +51,10 @@ class TagController extends Controller
      */
     public function destroy(Tag $tag)
     {
-        //
+        $message = "Tag \"{$tag->title}\" has been deleted";
+        $tag->delete();
+        return response()->json([
+            'message' => $message,
+        ]);
     }
 }
